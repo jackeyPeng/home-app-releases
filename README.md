@@ -17,8 +17,6 @@ https://gitee.com/gitdogcat_admin/home-app-releases/releases/download/vX.Y.Z/hom
 **升级**：下载新版直接覆盖安装，应用数据保留。
 ⚠️ 例外：装过 v0.1.0-a1core（早期 debug 签名内测包）的手机，需先卸载再安装一次，之后即可正常覆盖升级。
 
-家庭局域网内也可直接从 `http://192.168.213.85:18081/` 下载（内网速度更快，内容相同）。
-
 ## ✅ 完整性校验
 
 每个 Release 附带 `version.json`（含 `version` / `build` / `sha256` / `size` / `notes`）。下载后核对：
