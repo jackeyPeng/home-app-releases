@@ -1,37 +1,41 @@
-# home-app-releases
+# home-app-releases · 家庭管家 App 发布仓
 
-#### 介绍
-家庭管家 App 发布仓（仅 APK 与版本信息，源码见私有仓 home-app）
+**家庭管家 App（home-app）** 的官方 APK 发布仓库：只放安装包与版本信息，**不含源码**（源码在私有仓库，另行维护）。
 
-#### 软件架构
-软件架构说明
+## 📲 下载安装
 
+1. 打开 **[Releases 页面](https://gitee.com/gitdogcat_admin/home-app-releases/releases)**，进入最新版本
+2. 下载附件 `home-app-vX.Y.Z.apk`
+3. 手机打开下载的文件 → 提示「允许安装未知来源应用」→ 允许 → 安装
 
-#### 安装教程
+附件直链格式（外网可用，无需登录）：
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+```
+https://gitee.com/gitdogcat_admin/home-app-releases/releases/download/vX.Y.Z/home-app-vX.Y.Z.apk
+```
 
-#### 使用说明
+**升级**：下载新版直接覆盖安装，应用数据保留。
+⚠️ 例外：装过 v0.1.0-a1core（早期 debug 签名内测包）的手机，需先卸载再安装一次，之后即可正常覆盖升级。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+家庭局域网内也可直接从 `http://192.168.213.85:18081/` 下载（内网速度更快，内容相同）。
 
-#### 参与贡献
+## ✅ 完整性校验
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+每个 Release 附带 `version.json`（含 `version` / `build` / `sha256` / `size` / `notes`）。下载后核对：
 
+```bash
+sha256sum home-app-vX.Y.Z.apk   # 应与 version.json 的 sha256 一致
+```
 
-#### 特技
+## 📦 版本历史
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+| 版本 | 日期 | 说明 |
+|---|---|---|
+| v0.1.1 (build 2) | 2026-10-26 | 首个正式发布签名版：内置 ntfy 订阅提醒 + 本地闹钟兜底（杀 App / 断网到点仍响）+ 今日待办打勾 |
+| v0.1.0-a1core | 2026-10-25 | 内测包（debug 签名，已停发；装过的请卸载换 v0.1.1+） |
+
+## 🔧 维护者说明
+
+发版由源码仓 `scripts/release.sh <version> [notes]` 一条命令自动完成：发布签名构建 → 源码仓打 tag → **本仓创建 Release 并上传 APK + version.json** → 同步局域网分发目录。请勿手工在本仓上传/改动附件，以免与 version.json 校验信息不一致。
+
+APK 签名证书：`CN=home-app, O=home, C=CN`（SHA-256 指纹 `7cdc76e71051edac9e8d5bc97d94aa03249feff4e3a9bec64e617250a2910dd7`），可用于核对安装包来源。
